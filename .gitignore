@@ -1,0 +1,4 @@
+# Senhas e endereços de cada servidor
+/application/config/development/
+/application/config/testing/
+/application/config/production/

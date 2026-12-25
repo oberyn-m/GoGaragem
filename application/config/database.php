@@ -70,18 +70,17 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | The $query_builder variables lets you determine whether or not to load
 | the query builder class.
 */
+// Valores para rodar no próprio computador. Em um servidor, NÃO coloque a senha aqui:
+// crie application/config/production/database.php (ignorado pelo git) e defina CI_ENV=production.
 $active_group = 'default';
 $query_builder = TRUE;
 
 $db['default'] = array(
 	'dsn'	=> '',
 	'hostname' => 'localhost',
-	//'username' => 'root',
-	'username' => 'id21591497_root',
-	//'password' => '',
-	'password' => 'SENHA_REMOVIDA',
-	//'database' => 'estacionamento',
-	'database' => 'id21591497_estacionamento',
+	'username' => 'root',
+	'password' => '',
+	'database' => 'estacionamento',
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
 	'pconnect' => FALSE,
