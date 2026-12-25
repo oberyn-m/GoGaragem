@@ -1,0 +1,37 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          extensions: mysqli, mbstring, dom, gd
+          coverage: none
+      - name: Sintaxe do PHP
+        run: find index.php application -name '*.php' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
+      - name: Banco e site de teste
+        run: |
+          sudo systemctl start mysql
+          mysql -h127.0.0.1 -uroot -proot -e "CREATE DATABASE estacionamento"
+          mysql -h127.0.0.1 -uroot -proot estacionamento < tests/schema.sql
+          mkdir -p application/config/development
+          sed "s/'hostname' => 'localhost'/'hostname' => '127.0.0.1'/; s/'password' => ''/'password' => 'root'/" \
+            application/config/database.php > application/config/development/database.php
+          echo "<?php \$config['base_url'] = 'http://localhost:8000/';" > application/config/development/config.php
+          php -d session.save_path=/tmp -d log_errors=1 -S localhost:8000 index.php > /tmp/site.log 2>&1 &
+          sleep 2
+      - name: Permissões de perfil
+        run: bash tests/perfil.sh
+      - name: Registro do site
+        if: failure()
+        run: |
+          tail -40 /tmp/site.log
+          curl -s http://localhost:8000/login | sed 's/<[^>]*>//g' | grep -v '^\s*$' | tail -20
