@@ -56,7 +56,7 @@ class Sistema extends CI_Controller {
            
            $data = html_escape($data);
            
-           $this->core_model->update('sistema', $data, array('sistema_id => 1'));
+           $this->core_model->update('sistema', $data, array('sistema_id' => 1));
            
            redirect($this->router->fetch_class());
            

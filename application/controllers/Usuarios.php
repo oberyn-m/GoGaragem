@@ -138,7 +138,8 @@ class Usuarios extends CI_Controller {
 
                         $perfil_post = $this->input->post('perfil');
 
-                        if ($perfil_post) {
+                        //Só o administrador pode mudar o perfil de acesso
+                        if ($perfil_post && $this->ion_auth->is_admin()) {
                             if ($perfil_atual->id != $perfil_post) {
                                 $this->ion_auth->remove_from_group($perfil_atual->id, $usuario_id);
                                 $this->ion_auth->add_to_group($perfil_post, $usuario_id);
